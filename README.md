@@ -1,2 +1,14 @@
-# posix-shell-procmon
-Lightweight POSIX user-space Unix shell and Linux /proc process monitor written in C11. Supports foreground/background job control, pipes, I/O redirection, SIGCHLD zombie reaping, and per-PID memory/thread inspection.
+# POSIX User-Space Shell & Process Monitor (`nsh`)
+
+Unix shell and `/proc` process inspector written in C11 using POSIX syscalls.
+
+## Features
+- Foreground & background (`&`) process execution (`fork`, `execvp`, `waitpid`)
+- Single-stage pipes (`cmd1 | cmd2`) and file redirection (`<`, `>`)
+- Signal handling (`SIGINT` isolation and `SIGCHLD` background reaping)
+- Built-in `procmon <pid>` command reading `/proc/[pid]/status` (state, PID/PPID, `VmRSS`, threads)
+
+## Build & Run
+```bash
+make
+./nsh
