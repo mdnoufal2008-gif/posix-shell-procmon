@@ -12,3 +12,8 @@ Unix shell and `/proc` process inspector written in C11 using POSIX syscalls.
 ```bash
 make
 ./nsh
+nsh> ls -la | grep shell
+nsh> sleep 5 &
+[bg 14208]
+nsh> procmon 14208
+nsh> exit
